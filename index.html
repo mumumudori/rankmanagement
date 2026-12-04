@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRIAM 2ヶ月ランクスケジュール</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            skybrand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    /* Smooth modal animation */
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 pb-12">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-skybrand-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-skybrand-400 to-skybrand-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight truncate">IRIAM 2ヶ月ランクスケジュール</h1>
+          <p class="text-[11px] sm:text-xs text-skybrand-600 font-medium truncate">残ポイント自動計算・ランク変動シミュレーター</p>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-export-open" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-skybrand-50 hover:bg-skybrand-100 text-skybrand-700 text-xs font-semibold transition flex items-center gap-1.5" title="バックアップ / 復元">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="hidden sm:inline">バックアップ</span>
+        </button>
+        <button id="btn-clear-open" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition flex items-center gap-1.5" title="入力をリセット">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span class="hidden sm:inline">クリア</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-2.5 sm:px-6 pt-4 space-y-4">
+
+    <!-- 1. Collapsible Initial Setup Panel -->
+    <section class="bg-white rounded-2xl border border-skybrand-100 shadow-sm overflow-hidden">
+      <button id="toggle-setup-btn" type="button" class="w-full px-4 py-3 flex items-center justify-between bg-gradient-to-r from-skybrand-50/80 to-white hover:from-skybrand-100/60 transition">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-skybrand-100 text-skybrand-700 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
+          <span class="font-bold text-sm text-slate-800">初期設定（開始月・ランク・現在スコア）</span>
+          <span id="setup-summary-pill" class="hidden sm:inline-block text-xs bg-skybrand-100 text-skybrand-700 px-2.5 py-0.5 rounded-full font-semibold"></span>
+        </div>
+        <svg id="setup-chevron" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="setup-panel-body" class="p-4 border-t border-slate-100">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Start Month -->
+          <div>
+            <label for="input-start-month" class="block text-xs font-semibold text-slate-600 mb-1">開始月 (2ヶ月表示)</label>
+            <input type="month" id="input-start-month" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-skybrand-400 focus:bg-white focus:outline-none">
+          </div>
+
+          <!-- Calculation Start Day -->
+          <div>
+            <label for="input-start-day" class="block text-xs font-semibold text-slate-600 mb-1">計算開始日 (1ヶ月目)</label>
+            <select id="input-start-day" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-skybrand-400 focus:bg-white focus:outline-none"></select>
+          </div>
+
+          <!-- Starting Rank -->
+          <div>
+            <label for="input-start-rank" class="block text-xs font-semibold text-slate-600 mb-1">開始ランク</label>
+            <select id="input-start-rank" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-bold text-skybrand-700 focus:border-skybrand-400 focus:bg-white focus:outline-none"></select>
+          </div>
+
+          <!-- Starting Score -->
+          <div>
+            <label for="input-start-score" class="block text-xs font-semibold text-slate-600 mb-1">開始時点スコア</label>
+            <select id="input-start-score" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-skybrand-400 focus:bg-white focus:outline-none"></select>
+          </div>
+
+          <!-- Starting Cycle Day -->
+          <div>
+            <label for="input-start-cycle-day" class="block text-xs font-semibold text-slate-600 mb-1">メーター日数</label>
+            <select id="input-start-cycle-day" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-skybrand-400 focus:bg-white focus:outline-none">
+              <option value="1">1日目 (残り7日)</option>
+              <option value="2">2日目 (残り6日)</option>
+              <option value="3">3日目 (残り5日)</option>
+              <option value="4">4日目 (残り4日)</option>
+              <option value="5">5日目 (残り3日)</option>
+              <option value="6">6日目 (残り2日)</option>
+              <option value="7">7日目 (残り1日)</option>
+            </select>
+          </div>
+
+          <!-- Starting Skip Pass Count -->
+          <div>
+            <label for="input-start-skip" class="block text-xs font-semibold text-slate-600 mb-1">開始時スキパ所持数</label>
+            <div class="flex items-center gap-1">
+              <button type="button" id="btn-start-skip-minus" class="w-8 h-[38px] rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 transition">−</button>
+              <input type="number" id="input-start-skip" min="0" max="99" value="0" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center text-sm font-bold text-purple-700 focus:border-skybrand-400 focus:bg-white focus:outline-none">
+              <button type="button" id="btn-start-skip-plus" class="w-8 h-[38px] rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 transition">＋</button>
+            </div>
+          </div>
+
+          <!-- Monthly 1st Auto Skip Grant -->
+          <div>
+            <label for="input-monthly-grant" class="block text-xs font-semibold text-slate-600 mb-1">毎月1日の自動付与</label>
+            <select id="input-monthly-grant" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-skybrand-400 focus:bg-white focus:outline-none">
+              <option value="0">なし (個別入力のみ)</option>
+              <option value="1">毎月1日に +1枚</option>
+              <option value="2">毎月1日に +2枚</option>
+              <option value="3">毎月1日に +3枚</option>
+            </select>
+          </div>
+
+          <!-- Week Start Toggle -->
+          <div>
+            <label for="input-week-start" class="block text-xs font-semibold text-slate-600 mb-1">カレンダー週始まり</label>
+            <select id="input-week-start" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-800 focus:border-skybrand-400 focus:bg-white focus:outline-none">
+              <option value="2">火曜始まり (イベ基準)</option>
+              <option value="1">月曜始まり</option>
+              <option value="0">日曜始まり</option>
+            </select>
+          </div>
+        </div>
+        <p class="mt-2.5 text-[11px] text-slate-500">
+          ※ 日付をタップして「+1 / +2 / +4 / +6 / SKIP」や「スキパ付与」を入力すると、2ヶ月分の残ポイント・ランク変動・スキパ残数が自動で再計算されます（自動保存対応）。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Top Dashboard Summary -->
+    <section class="bg-white rounded-2xl border border-skybrand-100 shadow-sm p-3.5 sm:p-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        <!-- Projected Rank & Final Score -->
+        <div class="col-span-2 sm:col-span-1 rounded-xl bg-gradient-to-br from-skybrand-50 to-skybrand-100/70 border border-skybrand-200/60 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-skybrand-700">2ヶ月後の到達予想</span>
+          <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+            <span id="dash-start-rank" class="text-sm font-bold text-slate-500">B1</span>
+            <span class="text-skybrand-500 font-bold text-xs">→</span>
+            <span id="dash-end-rank" class="text-2xl font-extrabold text-skybrand-700">B1</span>
+            <span id="dash-end-score" class="text-[11px] font-bold text-skybrand-700 bg-white/80 px-1.5 py-0.5 rounded-md">+0pt</span>
+          </div>
+        </div>
+
+        <!-- Rank Ups / Keeps / Downs -->
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-slate-500">昇格 / 維持 / ダウン</span>
+          <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-xs font-bold text-emerald-600">↑<span id="dash-up-count" class="text-base">0</span></span>
+            <span class="text-slate-300">/</span>
+            <span class="text-xs font-bold text-skybrand-600">維持<span id="dash-keep-count" class="text-base">0</span></span>
+            <span class="text-slate-300">/</span>
+            <span class="text-xs font-bold text-rose-600">↓<span id="dash-down-count" class="text-base">0</span></span>
+          </div>
+        </div>
+
+        <!-- Plus Days -->
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-slate-500">プラス日 (+2/+4/+6)</span>
+          <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+            <span id="dash-plus-total" class="text-lg font-extrabold text-skybrand-600">0日</span>
+            <span id="dash-plus-breakdown" class="text-[10px] text-slate-500 font-medium">(+6:0 / +4:0 / +2:0)</span>
+          </div>
+        </div>
+
+        <!-- Skip Pass Summary -->
+        <div id="dash-skip-card" class="col-span-2 sm:col-span-1 rounded-xl bg-purple-50/60 border border-purple-100 p-3 flex flex-col justify-center transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-semibold text-purple-700">🎫 スキパ最終残数</span>
+            <span id="dash-skip-shortage-badge" class="hidden px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">不足あり</span>
+          </div>
+          <div class="mt-1 flex items-baseline justify-between gap-1 flex-wrap">
+            <span id="dash-skip-final" class="text-xl font-extrabold text-purple-700">残 0枚</span>
+            <span id="dash-skip-detail" class="text-[10px] text-slate-600 font-semibold">使用0 / 付与0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Legend -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-slate-600">
+        <span class="font-bold text-slate-500">凡例:</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-bold text-[10px]">+6</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-orange-500 text-white font-bold text-[10px]">+4</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-skybrand-500 text-white font-bold text-[10px]">+2</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white font-bold text-[10px]">+1</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-purple-500 text-white font-bold text-[10px]">SKIP</span> 消費-1</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-700 font-bold text-[10px]">+1枚</span> スキパ付与</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[10px]">🎫残-1 不足</span> 要注意</span>
+      </div>
+    </section>
+
+    <!-- 2. Top Dashboard Summary -->
+    <section class="bg-white rounded-2xl border border-skybrand-100 shadow-sm p-3.5 sm:p-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        <!-- Projected Rank -->
+        <div class="col-span-2 sm:col-span-1 rounded-xl bg-gradient-to-br from-skybrand-50 to-skybrand-100/70 border border-skybrand-200/60 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-skybrand-700">2ヶ月後の予想ランク</span>
+          <div class="mt-1 flex items-center gap-2">
+            <span id="dash-start-rank" class="text-base font-bold text-slate-600">B1</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-skybrand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+            <span id="dash-end-rank" class="text-2xl font-extrabold text-skybrand-700">B1</span>
+          </div>
+        </div>
+
+        <!-- Rank Ups / Downs -->
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-slate-500">昇格 / ダウン回数</span>
+          <div class="mt-1 flex items-baseline gap-2.5">
+            <span class="text-sm font-bold text-emerald-600">↑ <span id="dash-up-count" class="text-lg">0</span>回</span>
+            <span class="text-slate-300">/</span>
+            <span class="text-sm font-bold text-rose-600">↓ <span id="dash-down-count" class="text-lg">0</span>回</span>
+          </div>
+        </div>
+
+        <!-- Plus Days -->
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-slate-500">プラス日 (+2/+4/+6)</span>
+          <div class="mt-1 flex items-baseline gap-1.5 flex-wrap">
+            <span id="dash-plus-total" class="text-lg font-extrabold text-skybrand-600">0日</span>
+            <span id="dash-plus-breakdown" class="text-[10px] text-slate-500 font-medium">(+6:0 / +4:0 / +2:0)</span>
+          </div>
+        </div>
+
+        <!-- Skip Passes -->
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 flex flex-col justify-center">
+          <span class="text-[11px] font-semibold text-slate-500">スキップ(延長)使用</span>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="dash-skip-count" class="text-lg font-extrabold text-purple-600">0回</span>
+            <span class="text-[10px] text-slate-500 font-medium">あんしんスコア</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Legend -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-slate-600">
+        <span class="font-bold text-slate-500">凡例:</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-bold text-[10px]">+6</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-orange-500 text-white font-bold text-[10px]">+4</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-skybrand-500 text-white font-bold text-[10px]">+2</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white font-bold text-[10px]">+1</span></span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-purple-500 text-white font-bold text-[10px]">SKIP</span> 延長</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">↑昇格</span> +18pt即時</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[10px]">↓ダウン</span> 7日目11pt以下</span>
+      </div>
+    </section>
+
+    <!-- 3. Two-Month Calendar Container -->
+    <div id="calendars-container" class="space-y-5">
+      <!-- Calendars will be rendered here by JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- Score Input Modal / Bottom Sheet -->
+  <div id="day-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col">
+      <!-- Modal Header with Prev/Next Navigation -->
+      <div class="px-4 py-3.5 bg-gradient-to-r from-skybrand-50 to-white border-b border-skybrand-100 flex items-center justify-between gap-2">
+        <button id="modal-prev-day" type="button" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-skybrand-50 text-slate-600 transition" title="前の日">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="text-center">
+          <div id="modal-date-title" class="text-base font-extrabold text-slate-800">2026年12月1日 (火)</div>
+          <div id="modal-rank-subtitle" class="text-xs font-bold text-skybrand-600 mt-0.5">B1 ランク・1日目 / 7日</div>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button id="modal-next-day" type="button" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-skybrand-50 text-slate-600 transition" title="次の日">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button id="modal-close-btn" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition" title="閉じる">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <!-- Day Status Card -->
+        <div id="modal-status-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">スコア推移</span>
+            <span class="font-bold text-slate-700">
+              <span id="modal-score-before">+0 pt</span>
+              <span class="text-slate-400 mx-1">→</span>
+              <span id="modal-score-after" class="font-extrabold text-skybrand-700 text-sm">+0 pt</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">🎫 スキパ残数</span>
+            <span class="font-bold text-slate-700">
+              <span id="modal-skip-before">0枚</span>
+              <span class="text-slate-400 mx-1">→</span>
+              <span id="modal-skip-after" class="font-extrabold text-purple-700 text-sm">0枚</span>
+            </span>
+          </div>
+          <div class="pt-1.5 border-t border-slate-200/70 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">残ポイント目安</span>
+            <span id="modal-remaining-info" class="font-bold text-slate-700">維持まで12 / 昇格まで18</span>
+          </div>
+          <div id="modal-event-banner" class="hidden rounded-lg px-2.5 py-1.5 text-xs font-bold text-center"></div>
+        </div>
+
+        <!-- Quick-Tap Score Buttons -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-2">獲得予定スコアを選択</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-score="0" class="score-btn py-3 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>±0</span>
+              <span class="text-[10px] font-medium opacity-75">未設定/休み</span>
+            </button>
+            <button type="button" data-score="1" class="score-btn py-3 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>+1</span>
+              <span class="text-[10px] font-medium opacity-80">微プラス</span>
+            </button>
+            <button type="button" data-score="2" class="score-btn py-3 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>+2</span>
+              <span class="text-[10px] font-medium opacity-80">プラス日</span>
+            </button>
+            <button type="button" data-score="4" class="score-btn py-3 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>+4</span>
+              <span class="text-[10px] font-medium opacity-80">ガチ日</span>
+            </button>
+            <button type="button" data-score="6" class="score-btn py-3 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>+6</span>
+              <span class="text-[10px] font-medium opacity-80">最大プラス</span>
+            </button>
+            <button type="button" data-score="SKIP" class="score-btn py-3 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center">
+              <span>SKIP</span>
+              <span class="text-[10px] font-medium opacity-80">スキパ-1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Skip Pass Grant Input Section -->
+        <div class="rounded-xl bg-teal-50/50 border border-teal-100 p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-teal-800">🎫 この日のスキパ付与</label>
+            <span id="modal-auto-grant-note" class="hidden text-[10px] font-bold text-teal-600 bg-teal-100 px-2 py-0.5 rounded-full">毎月1日自動 +1枚 含む</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-grant="0" class="grant-btn py-2 rounded-lg border font-bold text-xs transition">なし(0)</button>
+            <button type="button" data-grant="1" class="grant-btn py-2 rounded-lg border font-bold text-xs transition">+1枚</button>
+            <button type="button" data-grant="2" class="grant-btn py-2 rounded-lg border font-bold text-xs transition">+2枚</button>
+            <button type="button" data-grant="3" class="grant-btn py-2 rounded-lg border font-bold text-xs transition">+3枚</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-[11px] font-semibold text-slate-600">任意枚数（個別付与）:</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="modal-grant-minus" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center">−</button>
+              <input type="number" id="modal-grant-input" min="0" max="99" value="0" class="w-14 h-8 rounded-lg border border-slate-200 bg-white text-center text-sm font-bold text-teal-700 focus:border-teal-400 focus:outline-none">
+              <button type="button" id="modal-grant-plus" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Memo Input -->
+        <div>
+          <label for="modal-memo-input" class="block text-xs font-bold text-slate-600 mb-1.5">配信メモ・イベント名 (任意)</label>
+          <input type="text" id="modal-memo-input" maxlength="20" placeholder="例: ガチャ枠、バナイベ最終日、お休み" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-skybrand-400 focus:bg-white focus:outline-none">
+        </div>
+
+        <!-- Done Button -->
+        <button id="modal-done-btn" type="button" class="w-full py-3 rounded-xl bg-skybrand-600 hover:bg-skybrand-700 text-white font-bold text-sm shadow-sm transition">
+          完了してカレンダーに戻る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backup-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden animate-slide-up">
+      <div class="px-4 py-3.5 bg-skybrand-50 border-b border-skybrand-100 flex items-center justify-between">
+        <h2 class="text-sm font-extrabold text-slate-800">データのバックアップ / 復元 (JSON)</h2>
+        <button id="backup-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-skybrand-100 text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          現在のスケジュール設定と入力データをJSON形式でコピー・保存したり、別の端末から復元できます。
+        </p>
+        <textarea id="backup-json-area" rows="6" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-mono text-slate-700 focus:border-skybrand-400 focus:bg-white focus:outline-none"></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-copy-json" type="button" class="py-2.5 rounded-xl bg-skybrand-600 hover:bg-skybrand-700 text-white text-xs font-bold transition">
+            JSONをコピー
+          </button>
+          <button id="btn-import-json" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            このJSONから復元
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Confirmation Modal (No native confirm()) -->
+  <div id="clear-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl overflow-hidden animate-slide-up p-5 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800">入力をすべてクリアしますか？</h3>
+          <p class="text-xs text-slate-500 mt-0.5">カレンダーに入力したスコアとメモがすべて消去されます。</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="clear-cancel-btn" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">キャンセル</button>
+        <button id="clear-confirm-btn" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">すべてクリア</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * IRIAM 2ヶ月ランクスケジュール - メインロジック
+     * ランク基準:
+     * - 7日間サイクル (SKIP日は日数を消費せず延長)
+     * - 維持: +12pt以上
+     * - 昇格: +18pt以上でその日の終了時に即時ランクアップ (翌日0pt・1日目から新ランク)
+     * - ランクダウン: 7日目終了時に11pt以下 (翌日0pt・1日目から1つ下のランク)
+     */
+
+    const RANKS = ['D', 'C1', 'C2', 'C3', 'C4', 'C5', 'B1', 'B2', 'B3', 'A1', 'A2', 'A3', 'S1', 'S2', 'S3'];
+    const WEEKDAYS_JA = ['日', '月', '火', '水', '木', '金', '土'];
+    const STORAGE_KEY = 'iriam_2month_rank_schedule_v1';
+
+    // Default current YYYY-MM
+    function getDefaultMonthStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
+
+    // Application State
+    let state = {
+      startMonth: getDefaultMonthStr(), // YYYY-MM
+      startDay: 1,                      // 1..31
+      startRank: 'B1',
+      startScore: 0,                    // 0..17
+      startCycleDay: 1,                 // 1..7
+      startSkipCount: 0,                // 0..99
+      monthlyAutoGrant: 0,              // 0, 1, 2, 3
+      weekStart: 2,                     // 2=Tue, 1=Mon, 0=Sun
+      entries: {}                       // { "YYYY-MM-DD": { score: 0|1|2|4|6|'SKIP', skipGrant: 0..99, memo: '' } }
+    };
+
+    // Computed simulation map: { "YYYY-MM-DD": DayResult }
+    let computedDays = {};
+    let activeDateList = []; // Ordered list of YYYY-MM-DD strings >= calculation start date
+    let currentModalDate = null;
+
+    // DOM Elements
+    const elStartMonth = document.getElementById('input-start-month');
+    const elStartDay = document.getElementById('input-start-day');
+    const elStartRank = document.getElementById('input-start-rank');
+    const elStartScore = document.getElementById('input-start-score');
+    const elStartCycleDay = document.getElementById('input-start-cycle-day');
+    const elStartSkip = document.getElementById('input-start-skip');
+    const elMonthlyGrant = document.getElementById('input-monthly-grant');
+    const elWeekStart = document.getElementById('input-week-start');
+    const elSetupSummaryPill = document.getElementById('setup-summary-pill');
+    const elCalendarsContainer = document.getElementById('calendars-container');
+
+    // Utility: Format YYYY-MM-DD
+    function formatDateKey(year, month1Based, day) {
+      return `${year}-${String(month1Based).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    // Utility: Days in month (month1Based: 1..12)
+    function getDaysInMonth(year, month1Based) {
+      return new Date(year, month1Based, 0).getDate();
+    }
+
+    // Utility: Toast notification
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-emerald-600 text-white'
+        : type === 'error'
+          ? 'bg-rose-600 text-white'
+          : 'bg-slate-800 text-white';
+      toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto animate-slide-up`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2400);
+    }
+
+    // Load & Save state from localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              ...state,
+              ...parsed,
+              entries: parsed.entries && typeof parsed.entries === 'object' ? parsed.entries : {}
+            };
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    // Populate dropdowns
+    function initDropdowns() {
+      // Ranks
+      elStartRank.innerHTML = RANKS.map(r => `<option value="${r}">${r}</option>`).join('');
+      // Scores 0..17
+      let scoreOpts = '';
+      for (let i = 0; i <= 17; i++) {
+        scoreOpts += `<option value="${i}">+${i} pt</option>`;
+      }
+      elStartScore.innerHTML = scoreOpts;
+    }
+
+    function updateStartDayOptions() {
+      const [y, m] = state.startMonth.split('-').map(Number);
+      const maxDays = getDaysInMonth(y, m);
+      if (state.startDay > maxDays) state.startDay = 1;
+      let html = '';
+      for (let d = 1; d <= maxDays; d++) {
+        const dow = WEEKDAYS_JA[new Date(y, m - 1, d).getDay()];
+        html += `<option value="${d}">${m}/${d} (${dow})〜</option>`;
+      }
+      elStartDay.innerHTML = html;
+      elStartDay.value = String(state.startDay);
+    }
+
+    function syncInputsFromState() {
+      elStartMonth.value = state.startMonth;
+      updateStartDayOptions();
+      elStartRank.value = state.startRank;
+      elStartScore.value = String(state.startScore);
+      elStartCycleDay.value = String(state.startCycleDay);
+      elStartSkip.value = String(state.startSkipCount || 0);
+      elMonthlyGrant.value = String(state.monthlyAutoGrant || 0);
+      elWeekStart.value = String(state.weekStart);
+
+      const [y, m] = state.startMonth.split('-').map(Number);
+      elSetupSummaryPill.textContent = `${y}年${m}月${state.startDay}日〜 / ${state.startRank} (+${state.startScore}pt・${state.startCycleDay}日目・🎫${state.startSkipCount || 0})`;
+    }
+
+    /**
+     * Core 2-Month IRIAM Rank & Skip Pass Simulation Engine
+     */
+    function calculateTwoMonths() {
+      computedDays = {};
+      activeDateList = [];
+
+      const [y1, m1] = state.startMonth.split('-').map(Number);
+      const m2Date = new Date(y1, m1, 1); // Next month
+      const y2 = m2Date.getFullYear();
+      const m2 = m2Date.getMonth() + 1;
+
+      const months = [
+        { year: y1, month: m1, days: getDaysInMonth(y1, m1) },
+        { year: y2, month: m2, days: getDaysInMonth(y2, m2) }
+      ];
+
+      let currentRankIdx = RANKS.indexOf(state.startRank);
+      if (currentRankIdx === -1) currentRankIdx = RANKS.indexOf('B1');
+
+      let currentScore = Number(state.startScore) || 0;
+      let currentCycleDay = Number(state.startCycleDay) || 1;
+      let currentSkipCount = Number(state.startSkipCount) || 0;
+      const monthlyAutoGrant = Number(state.monthlyAutoGrant) || 0;
+      let started = false;
+
+      // Track transition info for the NEXT day's "Start From" highlight
+      let nextDayTransition = null; // { type: 'UP'|'DOWN'|'KEEP', fromRank, toRank }
+
+      // Dashboard Counters
+      let rankUpCount = 0;
+      let rankKeepCount = 0;
+      let rankDownCount = 0;
+      let plus6Count = 0;
+      let plus4Count = 0;
+      let plus2Count = 0;
+      let skipUsedTotal = 0;
+      let skipGrantedTotal = 0;
+      let hasSkipShortage = false;
+
+      for (let mi = 0; mi < months.length; mi++) {
+        const { year, month, days } = months[mi];
+        for (let d = 1; d <= days; d++) {
+          const dateKey = formatDateKey(year, month, d);
+
+          // Check if we reached calculation start date
+          if (!started && mi === 0 && d === state.startDay) {
+            started = true;
+          }
+
+          if (!started) {
+            computedDays[dateKey] = { active: false, dateKey, year, month, day: d };
+            continue;
+          }
+
+          activeDateList.push(dateKey);
+
+          const entry = state.entries[dateKey] || { score: 0, skipGrant: 0, memo: '' };
+          const inputScore = entry.score !== undefined ? entry.score : 0;
+          const manualGrant = Number(entry.skipGrant) || 0;
+          const autoGrantToday = (d === 1 && monthlyAutoGrant > 0) ? monthlyAutoGrant : 0;
+          const totalGrantToday = manualGrant + autoGrantToday;
+          const memo = entry.memo || '';
+
+          const rankBefore = RANKS[currentRankIdx];
+          const scoreBefore = currentScore;
+          const cycleDayBefore = currentCycleDay;
+          const skipBefore = currentSkipCount;
+          const startFromTransition = nextDayTransition;
+          nextDayTransition = null;
+
+          let isSkip = inputScore === 'SKIP';
+          let scoreAdded = isSkip ? 0 : Number(inputScore) || 0;
+          let scoreAfter = scoreBefore + scoreAdded;
+
+          // Calculate Skip Pass Balance
+          let skipAfter = skipBefore + totalGrantToday - (isSkip ? 1 : 0);
+          currentSkipCount = skipAfter;
+          if (totalGrantToday > 0) skipGrantedTotal += totalGrantToday;
+          if (isSkip) skipUsedTotal++;
+          if (skipAfter < 0) hasSkipShortage = true;
+
+          // Update dashboard counts
+          if (!isSkip) {
+            if (scoreAdded === 6) plus6Count++;
+            else if (scoreAdded === 4) plus4Count++;
+            else if (scoreAdded === 2) plus2Count++;
+          }
+
+          let outcome = 'CONTINUE'; // 'UP', 'KEEP', 'DOWN', 'CONTINUE', 'SKIP'
+          let rankAfter = rankBefore;
+          let guaranteedDown = false;
+
+          if (isSkip) {
+            outcome = 'SKIP';
+            // Does not consume a day in the 7-day cycle
+          } else {
+            // Check immediate Rank Up (>= 18)
+            if (scoreAfter >= 18) {
+              outcome = 'UP';
+              rankUpCount++;
+              const newRankIdx = Math.min(RANKS.length - 1, currentRankIdx + 1);
+              rankAfter = RANKS[newRankIdx];
+              nextDayTransition = { type: 'UP', fromRank: rankBefore, toRank: rankAfter };
+              currentRankIdx = newRankIdx;
+              currentScore = 0;
+              currentCycleDay = 1;
+            } else if (currentCycleDay >= 7) {
+              // End of 7-day cycle (D rank cannot rank down)
+              if (scoreAfter >= 12 || currentRankIdx === 0) {
+                outcome = 'KEEP';
+                rankKeepCount++;
+                rankAfter = rankBefore;
+                nextDayTransition = { type: 'KEEP', fromRank: rankBefore, toRank: rankAfter };
+                currentScore = 0;
+                currentCycleDay = 1;
+              } else {
+                outcome = 'DOWN';
+                rankDownCount++;
+                const newRankIdx = Math.max(0, currentRankIdx - 1);
+                rankAfter = RANKS[newRankIdx];
+                nextDayTransition = { type: 'DOWN', fromRank: rankBefore, toRank: rankAfter };
+                currentRankIdx = newRankIdx;
+                currentScore = 0;
+                currentCycleDay = 1;
+              }
+            } else {
+              // Mid-cycle continuation
+              outcome = 'CONTINUE';
+              const remainingDaysAfterToday = 7 - currentCycleDay;
+              if (currentRankIdx > 0 && scoreAfter + remainingDaysAfterToday * 6 < 12) {
+                guaranteedDown = true;
+              }
+              currentScore = scoreAfter;
+              currentCycleDay = currentCycleDay + 1;
+            }
+          }
+
+          const remKeep = Math.max(0, 12 - scoreAfter);
+          const remUp = Math.max(0, 18 - scoreAfter);
+
+          computedDays[dateKey] = {
+            active: true,
+            dateKey,
+            year,
+            month,
+            day: d,
+            rankBefore,
+            rankAfter,
+            scoreBefore,
+            scoreAfter,
+            inputScore,
+            memo,
+            isSkip,
+            skipBefore,
+            skipAfter,
+            manualGrant,
+            autoGrantToday,
+            totalGrantToday,
+            cycleDay: cycleDayBefore,
+            remKeep,
+            remUp,
+            outcome,
+            guaranteedDown,
+            startFromTransition
+          };
+        }
+      }
+
+      // Projected end rank & score
+      const projectedEndRank = RANKS[currentRankIdx];
+
+      // Update Dashboard UI
+      document.getElementById('dash-start-rank').textContent = state.startRank;
+      document.getElementById('dash-end-rank').textContent = projectedEndRank;
+      document.getElementById('dash-end-score').textContent = `+${currentScore}pt`;
+      document.getElementById('dash-up-count').textContent = rankUpCount;
+      document.getElementById('dash-keep-count').textContent = rankKeepCount;
+      document.getElementById('dash-down-count').textContent = rankDownCount;
+      document.getElementById('dash-plus-total').textContent = `${plus6Count + plus4Count + plus2Count}日`;
+      document.getElementById('dash-plus-breakdown').textContent = `(+6:${plus6Count} / +4:${plus4Count} / +2:${plus2Count})`;
+
+      // Update Skip Pass Dashboard Card
+      const elSkipCard = document.getElementById('dash-skip-card');
+      const elSkipFinal = document.getElementById('dash-skip-final');
+      const elSkipDetail = document.getElementById('dash-skip-detail');
+      const elShortageBadge = document.getElementById('dash-skip-shortage-badge');
+
+      elSkipFinal.textContent = `残 ${currentSkipCount}枚`;
+      elSkipDetail.textContent = `使用${skipUsedTotal} / 付与${skipGrantedTotal}`;
+
+      if (hasSkipShortage || currentSkipCount < 0) {
+        elSkipCard.className = 'col-span-2 sm:col-span-1 rounded-xl bg-rose-50 border border-rose-300 p-3 flex flex-col justify-center transition';
+        elSkipFinal.className = 'text-xl font-extrabold text-rose-600';
+        elShortageBadge.classList.remove('hidden');
+      } else if (currentSkipCount > 10) {
+        elSkipCard.className = 'col-span-2 sm:col-span-1 rounded-xl bg-amber-50 border border-amber-200 p-3 flex flex-col justify-center transition';
+        elSkipFinal.className = 'text-xl font-extrabold text-amber-700';
+        elShortageBadge.classList.add('hidden');
+      } else {
+        elSkipCard.className = 'col-span-2 sm:col-span-1 rounded-xl bg-purple-50/60 border border-purple-100 p-3 flex flex-col justify-center transition';
+        elSkipFinal.className = 'text-xl font-extrabold text-purple-700';
+        elShortageBadge.classList.add('hidden');
+      }
+
+      renderCalendars(months);
+    }
+
+    /**
+     * Render 2 Stacked Monthly Calendars
+     */
+    function renderCalendars(months) {
+      elCalendarsContainer.innerHTML = '';
+
+      // Build ordered weekday headers based on state.weekStart
+      const orderedDows = [];
+      for (let i = 0; i < 7; i++) {
+        orderedDows.push((state.weekStart + i) % 7);
+      }
+
+      months.forEach((mObj, idx) => {
+        const { year, month, days } = mObj;
+        const section = document.createElement('section');
+        section.className = 'bg-white rounded-2xl border border-skybrand-100 shadow-sm overflow-hidden';
+
+        // Month Header
+        const header = document.createElement('div');
+        header.className = 'px-4 py-3 bg-gradient-to-r from-skybrand-50 to-white border-b border-skybrand-100 flex items-center justify-between';
+        header.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-lg bg-skybrand-600 text-white text-[11px] font-extrabold">${idx + 1}ヶ月目</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">${year}年 ${month}月</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500">タップしてスコア入力</span>
+        `;
+        section.appendChild(header);
+
+        // Weekday Header Row
+        const dowRow = document.createElement('div');
+        dowRow.className = 'grid grid-cols-7 border-b border-slate-100 bg-slate-50/70';
+        orderedDows.forEach(dow => {
+          const cell = document.createElement('div');
+          let colorClass = 'text-slate-500';
+          if (dow === 0) colorClass = 'text-rose-500';
+          else if (dow === 6) colorClass = 'text-skybrand-600';
+          else if (dow === 2) colorClass = 'text-skybrand-700';
+          cell.className = `py-1.5 text-center text-[11px] font-bold ${colorClass}`;
+          cell.textContent = WEEKDAYS_JA[dow];
+          dowRow.appendChild(cell);
+        });
+        section.appendChild(dowRow);
+
+        // Calendar Grid
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-7 divide-x divide-y divide-slate-100 border-b border-slate-100';
+
+        // Leading empty cells
+        const firstDow = new Date(year, month - 1, 1).getDay();
+        const leadingBlanks = (firstDow - state.weekStart + 7) % 7;
+        for (let b = 0; b < leadingBlanks; b++) {
+          const blank = document.createElement('div');
+          blank.className = 'bg-slate-50/50 min-h-[96px] sm:min-h-[118px]';
+          grid.appendChild(blank);
+        }
+
+        // Day Cells
+        for (let d = 1; d <= days; d++) {
+          const dateKey = formatDateKey(year, month, d);
+          const info = computedDays[dateKey];
+          const dow = new Date(year, month - 1, d).getDay();
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'text-left align-top p-1 sm:p-1.5 min-h-[100px] sm:min-h-[122px] flex flex-col justify-between transition relative focus:outline-none';
+
+          if (!info || !info.active) {
+            cell.disabled = true;
+            cell.className += ' bg-slate-50/70 opacity-45 cursor-default';
+            cell.innerHTML = `<div class="text-[11px] font-bold text-slate-400">${d}</div>`;
+            grid.appendChild(cell);
+            continue;
+          }
+          // Active cell styling based on outcome / transition / skip shortage
+          let bgClass = 'bg-white hover:bg-skybrand-50/60 active:bg-skybrand-100/60';
+          if (info.skipAfter < 0) bgClass = 'bg-rose-50/80 ring-1 ring-inset ring-rose-400 hover:bg-rose-50';
+          else if (info.outcome === 'UP') bgClass = 'bg-emerald-50/60 hover:bg-emerald-50';
+          else if (info.outcome === 'DOWN') bgClass = 'bg-rose-50/70 hover:bg-rose-50';
+          else if (info.isSkip) bgClass = 'bg-purple-50/40 hover:bg-purple-50/80';
+          else if (info.startFromTransition && info.startFromTransition.type === 'DOWN') bgClass = 'bg-rose-50/30 hover:bg-rose-50/60';
+          else if (info.startFromTransition && info.startFromTransition.type === 'UP') bgClass = 'bg-emerald-50/30 hover:bg-emerald-50/60';
+
+          cell.className += ` ${bgClass} cursor-pointer`;
+          cell.addEventListener('click', () => openDayModal(dateKey));
+
+          // Day number color
+          let dayNumColor = 'text-slate-700';
+          if (dow === 0) dayNumColor = 'text-rose-500';
+          else if (dow === 6) dayNumColor = 'text-skybrand-600';
+
+          // Score Badge HTML
+          let scoreBadge = '';
+          if (info.isSkip) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-purple-500 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">SKIP</span>`;
+          } else if (info.inputScore === 6) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-rose-500 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">+6</span>`;
+          } else if (info.inputScore === 4) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-orange-500 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">+4</span>`;
+          } else if (info.inputScore === 2) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-skybrand-500 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">+2</span>`;
+          } else if (info.inputScore === 1) {
+            scoreBadge = `<span class="px-1 py-0.5 rounded bg-emerald-500 text-white text-[9px] sm:text-[10px] font-extrabold leading-none">+1</span>`;
+          }
+
+          // Top Row: Day number + Score badge
+          const topRowHtml = `
+            <div class="w-full flex items-center justify-between gap-0.5">
+              <span class="text-[11px] sm:text-xs font-extrabold ${dayNumColor}">${d}</span>
+              ${scoreBadge}
+            </div>
+          `;
+
+          // Skip Pass Grant Badge (if any granted today)
+          const grantBadgeHtml = info.totalGrantToday > 0
+            ? `<div class="mt-0.5 inline-block px-1 py-0.5 rounded bg-teal-100 border border-teal-200 text-teal-800 text-[8px] sm:text-[9.5px] font-extrabold leading-none">🎫+${info.totalGrantToday}枚</div>`
+            : '';
+
+          // Transition Start-From Tag (Crucial Requirement 2)
+          let startFromHtml = '';
+          if (info.startFromTransition) {
+            if (info.startFromTransition.type === 'DOWN') {
+              startFromHtml = `
+                <div class="mt-0.5 px-1 py-0.5 rounded bg-rose-100 border border-rose-200 text-rose-700 text-[8.5px] sm:text-[10px] font-extrabold leading-tight truncate" title="↓${info.rankBefore} 0pt〜 (維持12/昇格18)">
+                  ↓${info.rankBefore} 0pt〜
+                </div>
+              `;
+            } else if (info.startFromTransition.type === 'UP') {
+              startFromHtml = `
+                <div class="mt-0.5 px-1 py-0.5 rounded bg-emerald-100 border border-emerald-200 text-emerald-700 text-[8.5px] sm:text-[10px] font-extrabold leading-tight truncate" title="↑${info.rankBefore} 0pt〜">
+                  ↑${info.rankBefore} 0pt〜
+                </div>
+              `;
+            }
+          }
+
+          // Middle: Current Rank & Cycle Day + Memo
+          const cycleText = info.isSkip ? '延長' : `${info.cycleDay}/7`;
+          const rankRowHtml = `
+            <div class="mt-0.5 flex items-center justify-between gap-0.5 text-[9.5px] sm:text-[11px] font-bold text-slate-700 leading-tight">
+              <span class="text-skybrand-700">${info.rankBefore}</span>
+              <span class="text-[8.5px] sm:text-[10px] text-slate-400 font-semibold">(${cycleText})</span>
+            </div>
+          `;
+
+          const memoHtml = info.memo
+            ? `<div class="mt-0.5 text-[8.5px] sm:text-[10px] text-slate-600 bg-slate-100/90 rounded px-1 py-0.5 truncate leading-tight">${escapeHtml(info.memo)}</div>`
+            : '';
+
+          // Skip Pass Remaining Balance Badge (Always visible)
+          let skipRemainHtml = '';
+          if (info.skipAfter < 0) {
+            skipRemainHtml = `<div class="mt-0.5 px-1 py-0.5 rounded bg-rose-600 text-white text-[8px] sm:text-[9.5px] font-extrabold text-center leading-tight">🎫残${info.skipAfter} 不足</div>`;
+          } else if (info.skipAfter > 10) {
+            skipRemainHtml = `<div class="mt-0.5 text-[8px] sm:text-[9.5px] font-bold text-amber-600 leading-tight">🎫残${info.skipAfter}</div>`;
+          } else {
+            skipRemainHtml = `<div class="mt-0.5 text-[8px] sm:text-[9.5px] font-semibold text-purple-600 leading-tight">🎫残${info.skipAfter}</div>`;
+          }
+
+          // Bottom: Outcome badge OR Remaining points (Crucial Requirement 1 & 2)
+          let bottomHtml = '';
+          if (info.outcome === 'UP') {
+            bottomHtml = `
+              <div class="mt-1 px-1 py-0.5 rounded bg-emerald-500 text-white text-[8.5px] sm:text-[10px] font-extrabold text-center leading-tight">
+                ↑昇格 ${info.rankBefore}→${info.rankAfter}
+              </div>
+            `;
+          } else if (info.outcome === 'DOWN') {
+            bottomHtml = `
+              <div class="mt-1 px-1 py-0.5 rounded bg-rose-500 text-white text-[8.5px] sm:text-[10px] font-extrabold text-center leading-tight">
+                ↓ダウン ${info.rankBefore}→${info.rankAfter}
+              </div>
+            `;
+          } else if (info.outcome === 'KEEP') {
+            bottomHtml = `
+              <div class="mt-1 px-1 py-0.5 rounded bg-skybrand-100 text-skybrand-700 text-[8.5px] sm:text-[10px] font-extrabold text-center leading-tight">
+                維持確定 (${info.scoreAfter}pt)
+              </div>
+            `;
+          } else {
+            // Show remaining points
+            let remText = '';
+            if (info.remKeep === 0) {
+              remText = `<span class="text-emerald-600 font-bold">維持OK</span> <span class="text-slate-500">昇${info.remUp}</span>`;
+            } else {
+              remText = `<span class="text-slate-500">昇${info.remUp}</span>/<span class="text-skybrand-700 font-bold">維${info.remKeep}</span>`;
+            }
+
+            const warnHtml = info.guaranteedDown
+              ? `<div class="text-[8px] sm:text-[9px] font-extrabold text-rose-600 bg-rose-100/90 rounded px-1 text-center leading-tight mb-0.5">ダウン確定</div>`
+              : '';
+
+            bottomHtml = `
+              <div class="mt-1 pt-0.5 border-t border-slate-100/80 w-full">
+                ${warnHtml}
+                <div class="text-[8.5px] sm:text-[10px] leading-tight tracking-tight truncate">${remText}</div>
+              </div>
+            `;
+          }
+
+          cell.innerHTML = `
+            <div class="w-full">
+              ${topRowHtml}
+              ${grantBadgeHtml}
+              ${startFromHtml}
+              ${rankRowHtml}
+              ${memoHtml}
+            </div>
+            <div class="w-full">
+              ${skipRemainHtml}
+              ${bottomHtml}
+            </div>
+          `;
+          grid.appendChild(cell);
+        }
+
+        // Trailing empty cells to complete the last week row
+        const totalCells = leadingBlanks + days;
+        const trailingBlanks = (7 - (totalCells % 7)) % 7;
+        for (let t = 0; t < trailingBlanks; t++) {
+          const blank = document.createElement('div');
+          blank.className = 'bg-slate-50/50 min-h-[96px] sm:min-h-[118px]';
+          grid.appendChild(blank);
+        }
+
+        section.appendChild(grid);
+        elCalendarsContainer.appendChild(section);
+      });
+    }
+
+    // Escape HTML for safe memo rendering
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    /**
+     * Day Input Modal Logic
+     */
+    const elDayModal = document.getElementById('day-modal');
+    const elModalMemo = document.getElementById('modal-memo-input');
+    const elModalGrantInput = document.getElementById('modal-grant-input');
+
+    function openDayModal(dateKey) {
+      if (!computedDays[dateKey] || !computedDays[dateKey].active) return;
+      currentModalDate = dateKey;
+      renderModalContent();
+      elDayModal.classList.remove('hidden');
+      elDayModal.classList.add('flex');
+    }
+
+    function closeDayModal() {
+      elDayModal.classList.add('hidden');
+      elDayModal.classList.remove('flex');
+      currentModalDate = null;
+    }
+
+    function renderModalContent() {
+      const info = computedDays[currentModalDate];
+      if (!info) return;
+
+      const dow = WEEKDAYS_JA[new Date(info.year, info.month - 1, info.day).getDay()];
+      document.getElementById('modal-date-title').textContent = `${info.year}年${info.month}月${info.day}日 (${dow})`;
+      document.getElementById('modal-rank-subtitle').textContent = info.isSkip
+        ? `${info.rankBefore} ランク・スキップ延長日 (${info.cycleDay}日目を維持)`
+        : `${info.rankBefore} ランク・${info.cycleDay}日目 / 7日`;
+
+      document.getElementById('modal-score-before').textContent = `+${info.scoreBefore} pt`;
+      document.getElementById('modal-score-after').textContent = `+${info.scoreAfter} pt`;
+
+      // Skip Pass Before -> After Preview
+      document.getElementById('modal-skip-before').textContent = `${info.skipBefore}枚`;
+      const elSkipAfter = document.getElementById('modal-skip-after');
+      if (info.skipAfter < 0) {
+        elSkipAfter.textContent = `${info.skipAfter}枚 (不足!)`;
+        elSkipAfter.className = 'font-extrabold text-rose-600 text-sm';
+      } else if (info.skipAfter > 10) {
+        elSkipAfter.textContent = `${info.skipAfter}枚 (10枚超)`;
+        elSkipAfter.className = 'font-extrabold text-amber-600 text-sm';
+      } else {
+        elSkipAfter.textContent = `${info.skipAfter}枚`;
+        elSkipAfter.className = 'font-extrabold text-purple-700 text-sm';
+      }
+
+      // Auto grant note
+      const elAutoNote = document.getElementById('modal-auto-grant-note');
+      if (info.autoGrantToday > 0) {
+        elAutoNote.textContent = `毎月1日自動 +${info.autoGrantToday}枚 含む`;
+        elAutoNote.classList.remove('hidden');
+      } else {
+        elAutoNote.classList.add('hidden');
+      }
+
+      // Highlight selected grant button & sync input
+      const currentGrant = info.manualGrant || 0;
+      elModalGrantInput.value = String(currentGrant);
+      document.querySelectorAll('.grant-btn').forEach(btn => {
+        const val = Number(btn.dataset.grant);
+        const isSelected = val === currentGrant;
+        btn.className = isSelected
+          ? 'grant-btn py-2 rounded-lg border font-bold text-xs transition bg-teal-600 text-white border-teal-600 shadow-sm'
+          : 'grant-btn py-2 rounded-lg border font-bold text-xs transition bg-white text-teal-800 border-teal-200 hover:bg-teal-50';
+      });
+
+      const remEl = document.getElementById('modal-remaining-info');
+      if (info.outcome === 'UP') {
+        remEl.textContent = '昇格達成！';
+        remEl.className = 'font-extrabold text-emerald-600';
+      } else if (info.remKeep === 0) {
+        remEl.textContent = `維持OK / 昇格まで残 ${info.remUp} pt`;
+        remEl.className = 'font-bold text-emerald-600';
+      } else {
+        remEl.textContent = `維持まで残 ${info.remKeep} pt / 昇格まで残 ${info.remUp} pt`;
+        remEl.className = 'font-bold text-slate-700';
+      }
+
+      // Event Banner (Rank Up / Down / Keep / Guaranteed Down / Start From)
+      const banner = document.getElementById('modal-event-banner');
+      banner.className = 'hidden rounded-lg px-2.5 py-1.5 text-xs font-bold text-center';
+      if (info.outcome === 'UP') {
+        banner.textContent = `🎉 昇格確定！ 翌日から ${info.rankAfter} (0pt〜) がスタートします`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-emerald-100', 'text-emerald-700');
+      } else if (info.outcome === 'DOWN') {
+        banner.textContent = `⚠️ ランクダウン (${info.rankBefore}→${info.rankAfter}) 翌日から ${info.rankAfter} (0pt〜 / 維持12・昇格18) です`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-rose-100', 'text-rose-700');
+      } else if (info.outcome === 'KEEP') {
+        banner.textContent = `✨ ランク維持確定！ 翌日から ${info.rankAfter} (0pt〜) の新サイクルです`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-skybrand-100', 'text-skybrand-700');
+      } else if (info.guaranteedDown) {
+        banner.textContent = `⚠️ 残り日数すべて+6でも維持(12pt)に届かないためダウン確定です`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-rose-100', 'text-rose-700');
+      } else if (info.startFromTransition && info.startFromTransition.type === 'DOWN') {
+        banner.textContent = `↓ランクダウン後スタート: ${info.rankBefore} 0pt〜 (維持12 / 昇格18)`;
+        banner.classList.remove('hidden');
+        banner.classList.add('bg-rose-50', 'text-rose-700', 'border', 'border-rose-200');
+      }
+
+      // Highlight selected score button
+      const currentVal = String(info.inputScore);
+      document.querySelectorAll('.score-btn').forEach(btn => {
+        const val = btn.dataset.score;
+        const isSelected = val === currentVal;
+        // Reset base classes
+        btn.className = 'score-btn py-2.5 rounded-xl border-2 font-extrabold text-sm transition flex flex-col items-center justify-center';
+        if (val === '0') {
+          btn.className += isSelected ? ' bg-slate-700 text-white border-slate-700 shadow-sm' : ' bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+        } else if (val === '1') {
+          btn.className += isSelected ? ' bg-emerald-500 text-white border-emerald-500 shadow-sm' : ' bg-emerald-50/50 text-emerald-700 border-emerald-200 hover:bg-emerald-50';
+        } else if (val === '2') {
+          btn.className += isSelected ? ' bg-skybrand-500 text-white border-skybrand-500 shadow-sm' : ' bg-skybrand-50/60 text-skybrand-700 border-skybrand-200 hover:bg-skybrand-100/60';
+        } else if (val === '4') {
+          btn.className += isSelected ? ' bg-orange-500 text-white border-orange-500 shadow-sm' : ' bg-orange-50/60 text-orange-700 border-orange-200 hover:bg-orange-100/60';
+        } else if (val === '6') {
+          btn.className += isSelected ? ' bg-rose-500 text-white border-rose-500 shadow-sm' : ' bg-rose-50/60 text-rose-700 border-rose-200 hover:bg-rose-100/60';
+        } else if (val === 'SKIP') {
+          btn.className += isSelected ? ' bg-purple-600 text-white border-purple-600 shadow-sm' : ' bg-purple-50/60 text-purple-700 border-purple-200 hover:bg-purple-100/60';
+        }
+      });
+
+      // Memo value
+      elModalMemo.value = info.memo || '';
+
+      // Prev / Next button states
+      const idx = activeDateList.indexOf(currentModalDate);
+      document.getElementById('modal-prev-day').disabled = idx <= 0;
+      document.getElementById('modal-prev-day').classList.toggle('opacity-30', idx <= 0);
+      document.getElementById('modal-next-day').disabled = idx === -1 || idx >= activeDateList.length - 1;
+      document.getElementById('modal-next-day').classList.toggle('opacity-30', idx === -1 || idx >= activeDateList.length - 1);
+    }
+    function updateEntry(dateKey, newScore, newMemo, newSkipGrant) {
+      if (!dateKey) return;
+      const prev = state.entries[dateKey] || { score: 0, skipGrant: 0, memo: '' };
+      const score = newScore !== undefined ? newScore : prev.score;
+      const memo = newMemo !== undefined ? newMemo : prev.memo;
+      const skipGrant = newSkipGrant !== undefined ? Math.max(0, Number(newSkipGrant) || 0) : (prev.skipGrant || 0);
+
+      if (score === 0 && skipGrant === 0 && !memo.trim()) {
+        delete state.entries[dateKey];
+      } else {
+        state.entries[dateKey] = { score, skipGrant, memo };
+      }
+      saveState();
+      calculateTwoMonths();
+      if (currentModalDate === dateKey) {
+        renderModalContent();
+      }
+    }
+
+    /**
+     * Event Listeners
+     */
+    // Collapsible Setup Panel
+    document.getElementById('toggle-setup-btn').addEventListener('click', () => {
+      const body = document.getElementById('setup-panel-body');
+      const chevron = document.getElementById('setup-chevron');
+      body.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    });
+
+    // Setup Inputs
+    elStartMonth.addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.startMonth = e.target.value;
+      updateStartDayOptions();
+      syncInputsFromState();
+      saveState();
+      calculateTwoMonths();
+    });
+
+    elStartDay.addEventListener('change', (e) => {
+      state.startDay = Number(e.target.value);
+      syncInputsFromState();
+      saveState();
+      calculateTwoMonths();
+    });
+
+    elStartRank.addEventListener('change', (e) => {
+      state.startRank = e.target.value;
+      syncInputsFromState();
+      saveState();
+      calculateTwoMonths();
+    });
+
+    elStartScore.addEventListener('change', (e) => {
+      state.startScore = Number(e.target.value);
+      syncInputsFromState();
+      saveState();
+      calculateTwoMonths();
+    });
+
+    elStartCycleDay.addEventListener('change', (e) => {
+      state.startCycleDay = Number(e.target.value);
+      syncInputsFromState();
+      saveState();
+      calculateTwoMonths();
+    });
+
+    elStartSkip.addEventListener('input', (e) => {
+      state.startSkipCount = Math.max(0, Number(e.target.value) || 0);
+      syncInputsFromState();
+      saveState();
+      calculateTwoMonths();
+    });
+
+    document.getElementById('btn-start-skip-minus').addEventListener('click', () => {
+      state.startSkipCount = Math.max(0, (Number(state.startSkipCount) || 0) - 1);
+      syncInputsFromState();
+      saveState();
+      calculateTwoMonths();
+    });
+
+    document.getElementById('btn-start-skip-plus').addEventListener('click', () => {
+      state.startSkipCount = Math.min(99, (Number(state.startSkipCount) || 0) + 1);
+      syncInputsFromState();
+      saveState();
+      calculateTwoMonths();
+    });
+
+    elMonthlyGrant.addEventListener('change', (e) => {
+      state.monthlyAutoGrant = Number(e.target.value) || 0;
+      saveState();
+      calculateTwoMonths();
+    });
+
+    elWeekStart.addEventListener('change', (e) => {
+      state.weekStart = Number(e.target.value);
+      saveState();
+      calculateTwoMonths();
+    });
+
+    // Modal Score Buttons
+    document.querySelectorAll('.score-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!currentModalDate) return;
+        const raw = btn.dataset.score;
+        const val = raw === 'SKIP' ? 'SKIP' : Number(raw);
+        updateEntry(currentModalDate, val, undefined, undefined);
+      });
+    });
+
+    // Modal Skip Grant Quick Buttons
+    document.querySelectorAll('.grant-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!currentModalDate) return;
+        updateEntry(currentModalDate, undefined, undefined, Number(btn.dataset.grant));
+      });
+    });
+
+    // Modal Skip Grant Arbitrary Input & +/- Buttons
+    elModalGrantInput.addEventListener('input', (e) => {
+      if (!currentModalDate) return;
+      updateEntry(currentModalDate, undefined, undefined, Math.max(0, Number(e.target.value) || 0));
+    });
+
+    document.getElementById('modal-grant-minus').addEventListener('click', () => {
+      if (!currentModalDate) return;
+      const cur = (state.entries[currentModalDate] && state.entries[currentModalDate].skipGrant) || 0;
+      updateEntry(currentModalDate, undefined, undefined, Math.max(0, cur - 1));
+    });
+
+    document.getElementById('modal-grant-plus').addEventListener('click', () => {
+      if (!currentModalDate) return;
+      const cur = (state.entries[currentModalDate] && state.entries[currentModalDate].skipGrant) || 0;
+      updateEntry(currentModalDate, undefined, undefined, Math.min(99, cur + 1));
+    });
+
+    // Modal Memo Input
+    elModalMemo.addEventListener('input', (e) => {
+      if (!currentModalDate) return;
+      updateEntry(currentModalDate, undefined, e.target.value, undefined);
+    });
+
+    // Modal Navigation
+    document.getElementById('modal-prev-day').addEventListener('click', () => {
+      const idx = activeDateList.indexOf(currentModalDate);
+      if (idx > 0) {
+        currentModalDate = activeDateList[idx - 1];
+        renderModalContent();
+      }
+    });
+
+    document.getElementById('modal-next-day').addEventListener('click', () => {
+      const idx = activeDateList.indexOf(currentModalDate);
+      if (idx !== -1 && idx < activeDateList.length - 1) {
+        currentModalDate = activeDateList[idx + 1];
+        renderModalContent();
+      }
+    });
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeDayModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeDayModal);
+    elDayModal.addEventListener('click', (e) => {
+      if (e.target === elDayModal) closeDayModal();
+    });
+
+    // Backup / Restore Modal
+    const elBackupModal = document.getElementById('backup-modal');
+    const elBackupTextarea = document.getElementById('backup-json-area');
+
+    document.getElementById('btn-export-open').addEventListener('click', () => {
+      elBackupTextarea.value = JSON.stringify(state, null, 2);
+      elBackupModal.classList.remove('hidden');
+      elBackupModal.classList.add('flex');
+    });
+
+    document.getElementById('backup-close-btn').addEventListener('click', () => {
+      elBackupModal.classList.add('hidden');
+      elBackupModal.classList.remove('flex');
+    });
+
+    elBackupModal.addEventListener('click', (e) => {
+      if (e.target === elBackupModal) {
+        elBackupModal.classList.add('hidden');
+        elBackupModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      elBackupTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('JSONデータをコピーしました', 'success');
+      } catch (e) {
+        showToast('コピーに失敗しました', 'error');
+      }
+    });
+
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(elBackupTextarea.value);
+        if (!parsed || !parsed.startMonth || !RANKS.includes(parsed.startRank)) {
+          throw new Error('Invalid format');
+        }
+        state = {
+          startMonth: parsed.startMonth,
+          startDay: Number(parsed.startDay) || 1,
+          startRank: parsed.startRank,
+          startScore: Number(parsed.startScore) || 0,
+          startCycleDay: Number(parsed.startCycleDay) || 1,
+          startSkipCount: Number(parsed.startSkipCount) || 0,
+          monthlyAutoGrant: Number(parsed.monthlyAutoGrant) || 0,
+          weekStart: parsed.weekStart !== undefined ? Number(parsed.weekStart) : 2,
+          entries: parsed.entries && typeof parsed.entries === 'object' ? parsed.entries : {}
+        };
+        saveState();
+        syncInputsFromState();
+        calculateTwoMonths();
+        elBackupModal.classList.add('hidden');
+        elBackupModal.classList.remove('flex');
+        showToast('スケジュールを復元しました', 'success');
+      } catch (e) {
+        showToast('JSONの形式が正しくありません', 'error');
+      }
+    });
+
+    // Clear Confirmation Modal
+    const elClearModal = document.getElementById('clear-modal');
+    document.getElementById('btn-clear-open').addEventListener('click', () => {
+      elClearModal.classList.remove('hidden');
+      elClearModal.classList.add('flex');
+    });
+
+    document.getElementById('clear-cancel-btn').addEventListener('click', () => {
+      elClearModal.classList.add('hidden');
+      elClearModal.classList.remove('flex');
+    });
+
+    elClearModal.addEventListener('click', (e) => {
+      if (e.target === elClearModal) {
+        elClearModal.classList.add('hidden');
+        elClearModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('clear-confirm-btn').addEventListener('click', () => {
+      state.entries = {};
+      saveState();
+      calculateTwoMonths();
+      elClearModal.classList.add('hidden');
+      elClearModal.classList.remove('flex');
+      showToast('入力データをすべてクリアしました', 'info');
+    });
+
+    // Initialize App
+    initDropdowns();
+    loadState();
+    syncInputsFromState();
+    calculateTwoMonths();
+  </script>
+</body>
+</html>
